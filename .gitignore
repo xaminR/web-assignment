@@ -3,3 +3,4 @@ dist/
 .env*
 !.env.example
 *.log
+VIVA_AND_DEMO_GUIDE.md
