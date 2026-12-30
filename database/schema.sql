@@ -10,6 +10,18 @@ USE foodhub;
 DROP TABLE IF EXISTS order_items;
 DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS dishes;
+DROP TABLE IF EXISTS users;
+
+-- 0. Users Table (Admin Role)
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(100) NOT NULL,
+  role VARCHAR(20) NOT NULL DEFAULT 'admin'
+);
+
+INSERT INTO users (username, password, role) VALUES
+  ('admin', 'admin123', 'admin');
 
 -- 1. Dishes Table
 CREATE TABLE dishes (
@@ -28,6 +40,7 @@ CREATE TABLE orders (
   id INT AUTO_INCREMENT PRIMARY KEY,
   customer_name VARCHAR(100) NOT NULL,
   total INT NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'pending',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
